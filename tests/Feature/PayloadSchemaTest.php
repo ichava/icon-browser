@@ -105,6 +105,18 @@ it('matches the status document', function () {
     assertMatchesSchema($this->getJson(route('ichava.api.v1.status'))->json(), 'statusResponse');
 });
 
+it('accepts a status whose orphans could not be read, and one from a core that predates orphansKnown', function () {
+    $status = fn (array $extra): array => ['success' => true, 'data' => [
+        'lifecycle' => [], 'registry' => ['packages' => 0, 'conflicts' => []], 'orphans' => [],
+        'discovery' => ['total_discovered' => 0], 'watcher' => ['lastScan' => null], 'logging' => ['enabled' => false],
+        'cache' => ['lastRebuild' => null], 'render' => ['optimizationLevel' => 'safe', 'fingerprint' => 'f'],
+        ...$extra,
+    ]];
+
+    assertMatchesSchema($status(['orphansKnown' => false]), 'statusResponse');
+    assertMatchesSchema($status([]), 'statusResponse');
+});
+
 it('matches the Inertia browser and stats pages', function () {
     seedSchemaFixture();
     $this->actingAs(new GenericUser(['id' => 5, 'name' => 'Ada']));
@@ -175,11 +187,11 @@ describe('schema 1.8.0: kinds, limits, cross-links, theme variants and formats',
         test()->scene = $scene;
     }
 
-    it('is version 1.8.0', function () {
+    it('is version 1.9.0, additive over 1.8.0 (status.orphansKnown)', function () {
         $schema = json_decode((string) file_get_contents(PayloadSchema::path()), true, 512, JSON_THROW_ON_ERROR);
 
-        expect(PayloadSchema::VERSION)->toBe('1.8.0')
-            ->and($schema['version'])->toBe('1.8.0');
+        expect(PayloadSchema::VERSION)->toBe('1.9.0')
+            ->and($schema['version'])->toBe('1.9.0');
     });
 
     it('validates a bootstrap that carries kinds, limits and crossLinks', function () {
