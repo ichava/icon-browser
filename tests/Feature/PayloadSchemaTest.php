@@ -109,7 +109,7 @@ it('accepts a status whose orphans could not be read, and one from a core that p
     $status = fn (array $extra): array => ['success' => true, 'data' => [
         'lifecycle' => [], 'registry' => ['packages' => 0, 'conflicts' => []], 'orphans' => [],
         'discovery' => ['total_discovered' => 0], 'watcher' => ['lastScan' => null], 'logging' => ['enabled' => false],
-        'cache' => ['lastRebuild' => null], 'render' => ['optimizationLevel' => 'safe', 'fingerprint' => 'f'],
+        'cache'     => ['lastRebuild' => null], 'render' => ['optimizationLevel' => 'safe', 'fingerprint' => 'f'],
         ...$extra,
     ]];
 
