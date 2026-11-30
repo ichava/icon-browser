@@ -7,6 +7,7 @@ use Illuminate\Auth\GenericUser;
 use Simtabi\Laranail\Ichava\Ichava;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
+use Simtabi\Laranail\Package\Tools\Testing\TestCredentials;
 use Simtabi\Laranail\Ichava\IconBrowser\Support\PayloadSchema;
 use Simtabi\Laranail\Ichava\IconBrowser\Http\Middleware\IchavaStatefulGuard;
 
@@ -24,7 +25,7 @@ function hostUser(array $attributes = []): GenericUser
         'id'       => '0b6f1c3e-uuid',
         'name'     => 'Ada Lovelace',
         'email'    => 'ada@example.test',
-        'password' => 'never-sent',
+        'password' => TestCredentials::password(),
     ], $attributes));
 }
 

@@ -406,7 +406,9 @@ function StatusTab({ url }: { url: string }) {
   const rows: [string, string][] = [
     ['Packs registered', String(status.registry.packages)],
     ['Conflicts', String(status.registry.conflicts.length)],
-    ['Orphaned packs', String(status.orphans.length)],
+    // orphansKnown is false when core could not read the icon rows: unknown, not none.
+    // Older cores omit it, and their count is real.
+    ['Orphaned packs', status.orphansKnown === false ? 'unavailable' : String(status.orphans.length)],
     ['Watcher last scan', status.watcher.lastScan ?? 'never'],
     ['Render optimisation', status.render.optimizationLevel],
   ];

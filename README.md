@@ -1,8 +1,9 @@
 # ichava/icon-browser
 
-[![Packagist](https://img.shields.io/packagist/v/ichava/icon-browser)](https://packagist.org/packages/ichava/icon-browser)
 [![Tests](https://github.com/ichava/icon-browser/actions/workflows/tests.yml/badge.svg)](https://github.com/ichava/icon-browser/actions/workflows/tests.yml)
 [![Static analysis](https://github.com/ichava/icon-browser/actions/workflows/code-quality.yml/badge.svg)](https://github.com/ichava/icon-browser/actions/workflows/code-quality.yml)
+
+No registry badge: `ichava/icon-browser` is not on Packagist, and installs come from the GitHub tags.
 
 Three badges, not four: the package is proprietary, not MIT.
 

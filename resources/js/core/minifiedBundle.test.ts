@@ -28,15 +28,19 @@ describe('minificationProblems', () => {
 });
 
 const walk = (d: string): string[] =>
-  readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+  readdirSync(d, { withFileTypes: true })
+    // Dotfiles (a local .DS_Store) are never shipped, and counting one hid a short walk on 2026-11-30.
+    .filter((e) => !e.name.startsWith('.'))
+    .flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 
 /** Every file this repository ships browser code from: the built assets under public/. */
 const shipped = walk(resolve(process.cwd(), 'public'));
 
 describe('shipped browser code', () => {
   it('holds no source map, nor any file carrying map sources', () => {
-    // Floor: public/ held 60 files on 2026-11-13; a walk that reads nothing must fail.
-    expect(shipped.length).toBeGreaterThan(40);
+    // Floor: public/ held 60 files on 2026-11-13 and 39 on 2026-11-30, after a rebuild from a fresh
+    // install merged smaller chunks (`git ls-files public | wc -l`). A walk that reads nothing must fail.
+    expect(shipped.length).toBeGreaterThanOrEqual(30);
     expect(shipped.filter((f) => f.endsWith('.map'))).toEqual([]);
     const text = shipped.filter((f) => /\.(js|mjs|css|json|html)$/.test(f));
     expect(text.filter((f) => /sourcesContent|sourceMappingURL/.test(readFileSync(f, 'utf8')))).toEqual([]);

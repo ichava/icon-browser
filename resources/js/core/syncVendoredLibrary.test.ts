@@ -6,6 +6,11 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+// The fixture repository must not depend on the developer's global git config:
+// hooks, signing and identity guards there can refuse a commit in a repository
+// with no remote (two of these tests failed that way on 2026-11-30).
+const ISOLATED_GIT_ENV = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' };
+
 /**
  * `.dev/tools/sync-vendored-library.mjs` is shared byte-for-byte with ichava/ichava.com, so its
  * host-agnostic rules are pinned here: the vendored package.json it derives, and the arguments
@@ -98,7 +103,7 @@ describe('sync-vendored-library', () => {
       writeFileSync(join(source, 'package.json'), JSON.stringify({ ...library, exports: { ...library.exports, './server': { import: './dist/lib/server.js' } } }));
       writeFileSync(join(source, 'LICENSE'), 'Copyright (c) Simtabi LLC.\n');
       writeFileSync(join(source, 'src', 'index.ts'), 'export {};\n');
-      const git = (...args: string[]) => execFileSync('git', ['-C', source, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.fsmonitor=false', ...args]);
+      const git = (...args: string[]) => execFileSync('git', ['-C', source, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.fsmonitor=false', ...args], { env: ISOLATED_GIT_ENV });
       git('init', '-q');
       git('add', '-A');
       git('commit', '-qm', 'library');
@@ -129,7 +134,7 @@ describe('sync-vendored-library', () => {
       writeFileSync(join(source, 'package.json'), JSON.stringify(library));
       writeFileSync(join(source, 'LICENSE'), 'Original terms.\n');
       writeFileSync(join(source, 'src', 'index.ts'), 'export {};\n');
-      const git = (...args: string[]) => execFileSync('git', ['-C', source, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.fsmonitor=false', ...args]);
+      const git = (...args: string[]) => execFileSync('git', ['-C', source, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.fsmonitor=false', ...args], { env: ISOLATED_GIT_ENV });
       git('init', '-q');
       git('add', '-A');
       git('commit', '-qm', 'library');

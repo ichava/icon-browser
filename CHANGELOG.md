@@ -6,7 +6,19 @@ All notable changes to `ichava/icon-browser` follow [Keep a Changelog](https://k
 
 ### Changed
 
+- **The status document says when its orphan list is unknown** (payload schema 1.9.0, additive). `$defs/status` gains an optional `orphansKnown`; core sends `false` when it could not read the icon rows, where it used to send an empty list that read as "no orphans". The devtools panel shows "unavailable" then, and treats a core that omits the key as before.
+- The README no longer shows a Packagist version badge. Packagist has no `ichava/icon-browser`, so the badge rendered as "invalid" and claimed an install path that does not exist; a line under the badges says installs come from the GitHub tags.
 - **Visual tests run in `mcr.microsoft.com/playwright:v1.65.1-noble` with `@playwright/test ~1.65.1`.** `~1.65.0` already resolved 1.65.1, whose `-noble` image was published after v0.1.0, so the image and the library are moved together in `browser.yml`, `visual-baselines.yml`, `.dev/browser/linux.sh` and `package.json`; `check:playwright-image` checks all four.
+
+### Deprecated
+
+- `Http\Requests\UpdateSettingsRequest` is deprecated. Nothing routes to it: `PUT /settings` validates with `PreferenceUpdateRequest`. It still works unchanged, and the earliest release that could remove it is 0.2.0.
+
+### Fixed
+
+- **The committed bundle matches a fresh build again.** `public/assets` and `resources/views/prepaint.html` had drifted from what `npm install --no-package-lock && npm run build:prod` produces today (75 files differed on an unmodified `main`, 2026-11-30), so `committed-build.yml` would have failed the next pull request. Rebuilt, deterministic across two builds, and carrying the devtools `orphansKnown` change.
+- `syncVendoredLibrary.test.ts` commits its fixture repository with `GIT_CONFIG_GLOBAL=/dev/null`, so a developer's global hooks (an identity guard that refuses a repository with no remote) cannot fail two of its tests.
+- The tests hold no credential literal: `HostUserTest` generates its password with `TestCredentials`, and a new `NoLiteralCredentialsTest` (floor 60 files) fails on any literal left behind; it was seen failing on the old `'never-sent'` first.
 
 ## [0.1.0] - 2026-11-13
 
