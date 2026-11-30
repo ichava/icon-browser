@@ -9,7 +9,14 @@ use Illuminate\Foundation\Http\FormRequest;
 /**
  * UpdateSettingsRequest
  *
- * Validates settings modal updates for icon browser application settings
+ * Validated the old settings modal's `display` / `performance` / `caching` /
+ * `export` / `accessibility` payload. Nothing routes to it: `PUT /settings`
+ * (SettingsController::update) validates with PreferenceUpdateRequest, and no
+ * class, route or test references this one (measured 2026-11-30 with
+ * `git grep UpdateSettingsRequest` across the ichava repositories: its own file only).
+ *
+ * @deprecated 0.1.1 Use PreferenceUpdateRequest, which `PUT /settings` validates with.
+ *             It still works unchanged; the earliest release that could remove it is 0.2.0.
  */
 class UpdateSettingsRequest extends FormRequest
 {
