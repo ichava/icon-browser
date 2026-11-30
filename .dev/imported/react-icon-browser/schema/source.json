@@ -1,7 +1,7 @@
 {
   "repository": "ichava/icon-browser",
   "path": "resources/schema/icon-browser.schema.json",
-  "commit": "3531662dfb221c6fe01238e2e44dabe44d2907cc",
-  "version": "1.8.0",
-  "sha256": "4c9c51a357acb248de29eafe7f4b930bda2327a009a8e017309e53e25c9fd310"
+  "commit": "b4724f6600c1cbdb33d36f0241822812035ea6b2",
+  "version": "1.9.0",
+  "sha256": "1d563bd261d571f513eed3d302295ab859bcd8c58c7f1611f260da16193fea3d"
 }

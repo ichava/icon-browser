@@ -16,6 +16,7 @@ All notable changes to `ichava/icon-browser` follow [Keep a Changelog](https://k
 
 ### Fixed
 
+- `syncVendoredLibrary.test.ts` commits its fixture repository with `GIT_CONFIG_GLOBAL=/dev/null`, so a developer's global hooks (an identity guard that refuses a repository with no remote) cannot fail two of its tests.
 - The tests hold no credential literal: `HostUserTest` generates its password with `TestCredentials`, and a new `NoLiteralCredentialsTest` (floor 60 files) fails on any literal left behind; it was seen failing on the old `'never-sent'` first.
 
 ## [0.1.0] - 2026-11-13
