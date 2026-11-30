@@ -16,6 +16,7 @@ All notable changes to `ichava/icon-browser` follow [Keep a Changelog](https://k
 
 ### Fixed
 
+- **The committed bundle matches a fresh build again.** `public/assets` and `resources/views/prepaint.html` had drifted from what `npm install --no-package-lock && npm run build:prod` produces today (75 files differed on an unmodified `main`, 2026-11-30), so `committed-build.yml` would have failed the next pull request. Rebuilt, deterministic across two builds, and carrying the devtools `orphansKnown` change.
 - `syncVendoredLibrary.test.ts` commits its fixture repository with `GIT_CONFIG_GLOBAL=/dev/null`, so a developer's global hooks (an identity guard that refuses a repository with no remote) cannot fail two of its tests.
 - The tests hold no credential literal: `HostUserTest` generates its password with `TestCredentials`, and a new `NoLiteralCredentialsTest` (floor 60 files) fails on any literal left behind; it was seen failing on the old `'never-sent'` first.
 
