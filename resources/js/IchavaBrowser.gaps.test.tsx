@@ -208,7 +208,9 @@ describe('G16: the in-app reduce-motion setting stops the motion preview', () =>
     vi.stubGlobal('matchMedia', (q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} }));
     document.documentElement.removeAttribute('data-reduce-motion');
     const el = document.createElement('div');
-    const animate = vi.fn(() => ({ cancel() {}, finished: Promise.resolve() }));
+    // The engine keeps the handle and a later resumeMotion() calls play() on it, so the
+    // stub needs what a real Animation has.
+    const animate = vi.fn(() => ({ cancel() {}, pause() {}, play() {}, finished: Promise.resolve() }));
     (el as unknown as { animate: typeof animate }).animate = animate;
     const preset = MOTION_PRESETS.find((p) => !p.draw && !p.perChild && p.keyframes.length > 0)!;
     expect(play(el, preset, { speed: 1, easing: 'ease', reduceMotion: true } as never)).toBeNull();
